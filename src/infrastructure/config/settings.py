@@ -4,7 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    PORT: str = "8000"
+    PORT: int = 8000
     DATABASE_URL: str
 
     model_config = SettingsConfigDict(

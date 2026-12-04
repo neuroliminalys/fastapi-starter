@@ -1,6 +1,6 @@
 import logging
 from collections.abc import Generator, Iterator
-from sqlite3 import Connection
+from sqlite3 import Connection as SQLiteConnection
 
 from fastapi import Request
 from sqlalchemy import Engine, create_engine, event, text
@@ -34,16 +34,16 @@ class Database:
         logger.debug("Successfully created session factory")
 
     @staticmethod
-    def configure_connection(db_connection, connection_record) -> None:
+    def configure_connection(db_connection, _connection_record) -> None:
         # if instance of SQLite3 connection
-        if isinstance(db_connection, Connection):
+        if isinstance(db_connection, SQLiteConnection):
             cursor = db_connection.cursor()
             try:
                 cursor.execute("PRAGMA foreign_keys=ON;")
             finally:
                 cursor.close()
 
-    def test_database(self):
+    def test_database(self) -> None:
         with self.engine.connect() as connection:
             result = connection.execute(text("SELECT 1")).scalar_one()
             if result != 1:
