@@ -2,9 +2,7 @@
 name = "iris-mnemosia-backend"
 version = "0.1.0"
 description = ""
-authors = [
-    {name = "Your Name",email = "you@example.com"}
-]
+authors = [{ name = "Your Name", email = "you@example.com" }]
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
@@ -12,10 +10,19 @@ dependencies = [
     "uvicorn (>=0.55.0,<0.56.0)",
     "sqlalchemy (>=2.1.9,<3.0.0)",
     "alembic (>=1.20.1,<2.0.0)",
-    "pydantic-settings (>=2.16.3,<3.0.0)"
+    "pydantic-settings (>=2.16.3,<3.0.0)",
 ]
 
 
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[tool.poetry]
+packages = [{ include = "src" }]
+
+[dependency-groups]
+dev = [
+    "pytest (>=9.2.0,<10.0.0)",
+    "httpx (>=0.29.0,<0.30.0)"
+]
