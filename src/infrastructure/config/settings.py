@@ -6,7 +6,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    PORT: int = 8000
+    PORT: int = 8080
     DATABASE_URL: str
     DEBUG: bool
     CORS_ALLOWED_ORIGINS: Annotated[list[str], Len(min_length=1)]
