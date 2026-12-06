@@ -8,6 +8,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 class Settings(BaseSettings):
     PORT: int = 8000
     DATABASE_URL: str
+    DEBUG: bool
     CORS_ALLOWED_ORIGINS: Annotated[list[str], Len(min_length=1)]
     CORS_ALLOWED_METHODS: Annotated[list[str], Len(min_length=1)]
     CORS_ALLOWED_HEADERS: Annotated[list[str], Len(min_length=1)]
