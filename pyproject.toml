@@ -22,9 +22,13 @@ build-backend = "poetry.core.masonry.api"
 packages = [{ include = "src" }]
 
 [dependency-groups]
-dev = [
+lint = [
+    "ruff (>=0.17.7,<0.18.0)"
+]
+test = [
     "pytest (>=9.2.0,<10.0.0)",
-    "httpx2 (>=2.18.0,<3.0.0)",
+    "pytest-cov (>=7.1.0,<8.0.0)",
+    "httpx2 (>=2.18.0,<3.0.0)"
 ]
 
 

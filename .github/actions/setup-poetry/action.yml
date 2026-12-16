@@ -1,0 +1,31 @@
+name: Setup Poetry
+description: Provides a Poetry environment
+
+
+inputs:
+  python-version:
+    description: Python version to install
+    required: true
+
+  poetry-version:
+    description: Poetry version to install
+    required: true
+
+runs:
+  using: composite
+  steps:
+    # We install Poetry first so we could cache it later with Setup Python
+    - name: Install Poetry
+      shell: bash
+      env:
+        POETRY_NO_INTERACTION: "1"
+        POETRY_VIRTUALENVS_IN_PROJECT: "true"
+      run: pipx install poetry==${{ inputs.poetry-version }}
+
+    # Setup the desired Python version
+    - name: Setup Python
+      uses: actions/setup-python@v7
+      with:
+        python-version: ${{ inputs.python-version }}
+        cache: poetry
+        cache-dependency-path: poetry.lock

@@ -1,0 +1,32 @@
+name: Install dependencies
+description: Install dependencies with Poetry
+
+inputs:
+  python-version:
+    description: Python version to install
+    required: true
+
+  poetry-version:
+    description: Poetry version to install
+    required: true
+
+  dependency-groups:
+    description: Dependency groups to install (comma separated)
+    required: false
+    default: main
+
+runs:
+  using: composite
+  steps:
+    - uses: ./.github/actions/setup-poetry
+      with:
+        python-version: ${{ inputs.python-version }}
+        poetry-version: ${{ inputs.poetry-version }}
+
+    - shell: bash
+      run: poetry check --lock
+
+    - shell: bash
+      env:
+        DEPENDENCY_GROUPS: ${{ inputs.dependency-groups }}
+      run: poetry sync --only "$DEPENDENCY_GROUPS"
