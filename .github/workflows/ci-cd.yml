@@ -48,4 +48,4 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION }}
           poetry-version: ${{ env.POETRY_VERSION }}
           dependency-groups: main,test
-        run: poetry run pytest
+      - run: poetry run pytest
