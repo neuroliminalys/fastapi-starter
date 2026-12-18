@@ -37,7 +37,7 @@ jobs:
           python-version: ${{ env.PYTHON_VERSION }}
           poetry-version: ${{ env.POETRY_VERSION }}
           dependency-groups: lint
-      - run: poetry run ruff check ./
+      - run: poetry run ruff check src/
 
   pytest-coverage:
     name: pytest-coverage
