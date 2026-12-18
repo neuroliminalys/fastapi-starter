@@ -1,5 +1,5 @@
 import logging
-from collections.abc import Generator, Iterator
+from collections.abc import Generator
 from sqlite3 import Connection as SQLiteConnection
 
 from fastapi import Request
@@ -67,6 +67,6 @@ class Database:
         self.engine.dispose()
 
 
-def open_new_session(request: Request) -> Iterator[Session]:
+def open_new_session(request: Request) -> Generator[Session]:
     database: Database = request.app.state.database
     yield from database.open_new_session()

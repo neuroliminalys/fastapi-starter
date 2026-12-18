@@ -54,6 +54,9 @@ And is using Clean Architecture (with some adaptations)
     │   └── routes / API's endpoints list by theme
     │       ├── health.py
     └── tests / Tests layer
+        ├── integration / Integration tests layer
+        ├── unit / Unit tests layer
+        └── conftest.py / fixtures and configuration of tests
 ```
 
 ## Initializing the template
@@ -64,7 +67,7 @@ Note: commands are for Linux or GitBash :
 
 1. Install all project's dependencies `poetry install` (while you are in root)
 2. Create a copy of .env.example named .env (`cp .env.example .env`) and complete it
-4. Start the API `poetry run uvicorn src.main:app --reload --host "<address>" --port "<port>" --env-file '.env'`
+3. Start the API `poetry run uvicorn src.main:app --reload --host "<address>" --port "<port>" --env-file '.env'`
 
 ### Database migrations
 
@@ -79,6 +82,27 @@ Note: commands are for Linux or GitBash :
 - `CORS_ALLOWED_METHODS='["*"]'` : Allowed methods of the CORS, default is all (*)
 - `CORS_ALLOWED_ORIGINS='["http://localhost:3000"]'` : Allowed origins of the CORS
 - `CORS_ALLOWED_HEADERS='["*"]'` : Allowed headers of the CORS
+
+## Tests
+
+This starter uses :
+
+| Name       | Purpose                                 |
+| ---------- | --------------------------------------- |
+| Pytest     | Library for writing and executing tests |
+| Pytest-cov | Check the coverage of the project       |
+| httpx2     | HTTP Client for the tests               |
+
+It aims to cover :
+
+- unit tests
+- integration tests
+
+Fixtures should be declared in conftest.py.
+Models or anything else that requires import in other tests should be declared in common.py.
+
+To run coverage check : `poetry run pytest --cov=src --cov-report=term-missing --cov-fail-under=<your minimum cover>`
+To run tests : `poetry run pytest`
 
 ## TIPS
 
