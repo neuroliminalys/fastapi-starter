@@ -1,12 +1,13 @@
 from collections.abc import Iterator
 
 import pytest
+from fastapi.applications import FastAPI
 from fastapi.testclient import TestClient
 from sqlalchemy.sql.expression import text
 
+from src.infrastructure.config.app import create_app
 from src.infrastructure.config.settings import Settings
 from src.infrastructure.config.sql_alchemy_database import Database
-from src.main import app
 from src.tests.common import Repository, RepositoryEntity
 
 
@@ -24,10 +25,12 @@ def settings(tmp_path) -> Settings:
 
 
 @pytest.fixture
-def client(monkeypatch: pytest.MonkeyPatch, settings: Settings):
-    monkeypatch.setattr(
-        "src.infrastructure.config.settings.get_settings", lambda: settings
-    )
+def app(settings: Settings):
+    return create_app(settings)
+
+
+@pytest.fixture
+def client(app: FastAPI, settings: Settings):
     with TestClient(app) as client:
         yield client
 
@@ -45,16 +48,16 @@ def database(settings: Settings) -> Iterator[Database]:
 @pytest.fixture
 def hydrated_database(database: Database):
     with database.engine.begin() as conn:
-            RepositoryEntity.metadata.tables[RepositoryEntity.__tablename__].create(
-                bind=database.engine
-            )
-            conn.execute(
-                text(
-                    """
+        RepositoryEntity.metadata.tables[RepositoryEntity.__tablename__].create(
+            bind=database.engine
+        )
+        conn.execute(
+            text(
+                """
                     CREATE TABLE test_table (id INTEGER PRIMARY KEY, name TEXT NOT NULL)
                     """
-                )
             )
+        )
     return database
 
 

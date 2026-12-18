@@ -42,6 +42,7 @@ And is using Clean Architecture (with some adaptations)
     │   ├── exceptions / Custom exceptions
     ├── infrastructure / Persistence and configuration
     │   ├── config / Configuration of the app
+    │   │   ├── app.py / Configuration of the app (routers declaration, etc)
     │   │   ├── cors.py / CORS policy
     │   │   ├── lifespan.py / Lifecycle of the application
     │   │   ├── logger.py / Logger handler
